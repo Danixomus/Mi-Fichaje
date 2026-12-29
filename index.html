@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi Fichaje">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Mi Fichaje</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#151f30;--panel2:#1d2a3e;--muted:#9aa9bd;--text:#f4f7fb;--green:#20c477;--red:#f05b64;--line:#2b3a50;--blue:#77a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263b5c 0,#0b1220 55%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:680px;margin:auto;padding:20px 16px 42px}.top{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 22px}.brand{font-size:27px;font-weight:800;letter-spacing:-.7px}.brand span{color:var(--green)}.sub{font-size:12px;color:var(--muted);margin-top:4px}.pill{font-size:11px;color:#a8f0ce;background:#123d31;border:1px solid #1c6248;padding:7px 10px;border-radius:30px}
+.hero{background:linear-gradient(145deg,#1b2b42,#121d2e);border:1px solid #30415a;border-radius:25px;padding:24px 20px;text-align:center;box-shadow:0 16px 38px #0005}.status{font-size:13px;color:var(--muted)}.timer{font-size:clamp(42px,12vw,58px);font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin:10px 0 4px}.since{font-size:12px;color:var(--muted);min-height:18px}.action{width:100%;border:0;border-radius:16px;padding:19px 14px;margin-top:22px;font-size:16px;font-weight:800;letter-spacing:.5px;color:#061b12;background:var(--green);box-shadow:0 8px 22px #20c47733}.action.out{background:var(--red);color:white;box-shadow:0 8px 22px #f05b6433}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.stat .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}.stat .value{font-size:21px;font-weight:750;margin-top:7px;font-variant-numeric:tabular-nums}.section{margin-top:25px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}.sectionhead h2{font-size:18px;margin:0}.tabs{display:flex;gap:7px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 11px;border-radius:10px;font-size:12px}.tab.active{color:#fff;border-color:#5279b2;background:#203653}.day{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}.dayhead{display:flex;justify-content:space-between;gap:8px;padding:13px 14px;background:#1a273a;font-size:12px;font-weight:700}.daytotal{color:#a9c7ff;white-space:nowrap}.entry{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border-top:1px solid var(--line)}.times{font-size:14px;font-weight:650}.duration{font-size:12px;color:var(--muted);margin-top:4px}.entrybuttons{display:flex;gap:6px}.mini{background:#26364d;border:1px solid #3b506c;color:#dce8f8;border-radius:9px;padding:7px 9px;font-size:11px}.mini.delete{color:#ff9da3;border-color:#71404a}.empty{padding:25px 12px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:15px;font-size:13px}.tools{display:flex;flex-wrap:wrap;gap:8px}.tool{flex:1;min-width:125px;background:var(--panel2);border:1px solid var(--line);color:#eaf1fa;border-radius:12px;padding:12px 10px;font-size:12px;font-weight:650}.foot{font-size:11px;color:#74849b;text-align:center;line-height:1.5;margin:22px 10px}
+dialog{background:#172438;color:var(--text);border:1px solid #40536e;border-radius:20px;width:min(92%,420px);padding:20px;box-shadow:0 20px 80px #0009}dialog::backdrop{background:#020611b9}dialog h3{margin:0 0 15px}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input{width:100%;background:#0d1726;border:1px solid #3a4b64;border-radius:10px;padding:12px;color:white;font:inherit} .dlgbuttons{display:flex;gap:8px;margin-top:18px}.dlgbuttons button{flex:1}
+@media(min-width:560px){main{padding-top:30px}.hero{padding:30px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="brand">Mi <span>Fichaje</span></div><div class="sub" id="today"></div></div><div class="pill">● CONTROL HORARIO</div></header>
+<section class="hero">
+<div class="status" id="status">Fuera de turno</div>
+<div class="timer" id="timer">00h 00m</div>
+<div class="since" id="since">Tu jornada aparecerá aquí al fichar.</div>
+<button class="action" id="clockBtn">FICHAR ENTRADA</button>
+</section>
+<div class="grid">
+<div class="stat"><div class="label">Hoy</div><div class="value" id="todayTotal">0h 00m</div></div>
+<div class="stat"><div class="label">Esta semana</div><div class="value" id="weekTotal">0h 00m</div></div>
+<div class="stat"><div class="label">Este mes</div><div class="value" id="monthTotal">0h 00m</div></div>
+<div class="stat"><div class="label">Fichajes guardados</div><div class="value" id="count">0</div></div>
+</div>
+<section class="section">
+<div class="sectionhead"><h2>Historial</h2><div class="tabs"><button class="tab active" data-filter="all">Todo</button><button class="tab" data-filter="month">Mes</button></div></div>
+<div id="history"></div>
+</section>
+<section class="section">
+<div class="sectionhead"><h2>Mis datos</h2></div>
+<div class="tools">
+<button class="tool" id="exportCsv">↓ Exportar CSV</button>
+<button class="tool" id="backup">↓ Copia de seguridad</button>
+<button class="tool" id="restore">↑ Restaurar copia</button>
+<button class="tool" id="addManual">＋ Añadir fichaje</button>
+</div>
+<input type="file" id="restoreFile" accept="application/json" hidden>
+</section>
+<p class="foot">Tus fichajes se guardan en este dispositivo. Exporta una copia de seguridad periódicamente para no perderlos. Esta herramienta es un registro personal y no sustituye un sistema oficial de registro horario.</p>
+</main>
+<dialog id="editDialog">
+<h3 id="dialogTitle">Editar fichaje</h3>
+<label for="entryDate">Fecha</label><input id="entryDate" type="date">
+<label for="entryIn">Entrada</label><input id="entryIn" type="time">
+<label for="entryOut">Salida (déjala vacía si sigue en curso)</label><input id="entryOut" type="time">
+<div class="dlgbuttons"><button class="tool" id="cancelEdit">Cancelar</button><button class="tool" id="saveEdit">Guardar</button></div>
+</dialog>
+<script>
+const KEY='mi_fichaje_v1';
+let records=[]; let filter='all'; let editingId=null;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseLocal=(date,time)=>{const [y,m,day]=date.split('-').map(Number),[h,mi]=time.split(':').map(Number);return new Date(y,m-1,day,h,mi,0,0)};
+const fmtTime=d=>new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+const fmtDay=d=>new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+const mins=t=>{let n=Math.max(0,Math.floor(t/60000));return `${Math.floor(n/60)}h ${pad(n%60)}m`};
+const duration=r=>Math.max(0,(r.out?new Date(r.out):new Date())-new Date(r.in));
+function save(){localStorage.setItem(KEY,JSON.stringify(records))}
+function load(){try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch{records=[]}}
+function active(){return records.find(r=>!r.out)}
+function sum(list){return list.reduce((a,r)=>a+duration(r),0)}
+function dayStart(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function startWeek(d){let x=dayStart(d),offset=(x.getDay()+6)%7;x.setDate(x.getDate()-offset);return x}
+function render(){
+ const now=new Date(),a=active();
+ $('today').textContent=fmtDay(now).replace(/^./,c=>c.toUpperCase());
+ $('status').textContent=a?'Trabajando desde las '+fmtTime(new Date(a.in)):'Fuera de turno';
+ $('timer').textContent=a?mins(duration(a)):'00h 00m';
+ $('since').textContent=a?'Entrada: '+fmtDay(new Date(a.in)):'Tu jornada aparecerá aquí al fichar.';
+ $('clockBtn').textContent=a?'FICHAR SALIDA':'FICHAR ENTRADA';$('clockBtn').classList.toggle('out',!!a);
+ const today=dateKey(now),week=startWeek(now),month=now.getMonth(),year=now.getFullYear();
+ $('todayTotal').textContent=mins(sum(records.filter(r=>dateKey(new Date(r.in))===today)));
+ $('weekTotal').textContent=mins(sum(records.filter(r=>new Date(r.in)>=week)));
+ $('monthTotal').textContent=mins(sum(records.filter(r=>{let d=new Date(r.in);return d.getMonth()===month&&d.getFullYear()===year})));
+ $('count').textContent=records.length;
+ const list=records.filter(r=>filter==='all'||(()=>{let d=new Date(r.in);return d.getMonth()===month&&d.getFullYear()===year})()).sort((a,b)=>new Date(b.in)-new Date(a.in));
+ const groups={};list.forEach(r=>(groups[dateKey(new Date(r.in))]??=[]).push(r));
+ $('history').innerHTML=Object.keys(groups).length?Object.keys(groups).sort().reverse().map(k=>{
+  const items=groups[k],d=new Date(k+'T12:00:00');
+  return `<div class="day"><div class="dayhead"><span>${fmtDay(d).replace(/^./,c=>c.toUpperCase())}</span><span class="daytotal">${mins(sum(items))}</span></div>${items.map(r=>`<div class="entry"><div><div class="times">${fmtTime(new Date(r.in))} – ${r.out?fmtTime(new Date(r.out)):'En curso'}</div><div class="duration">${mins(duration(r))}</div></div><div class="entrybuttons"><button class="mini" data-edit="${r.id}">Editar</button><button class="mini delete" data-del="${r.id}">Borrar</button></div></div>`).join('')}</div>`;
+ }).join(''):'<div class="empty">Todavía no hay fichajes. Pulsa «Fichar entrada» para comenzar.</div>';
+}
+$('clockBtn').onclick=()=>{let a=active();if(a){a.out=new Date().toISOString()}else{records.unshift({id:crypto.randomUUID(),in:new Date().toISOString(),out:null})}save();render()};
+$('history').onclick=e=>{let edit=e.target.dataset.edit,del=e.target.dataset.del;if(edit)openEdit(edit);if(del){let r=records.find(x=>x.id===del);if(r&&confirm('¿Borrar este fichaje?')){records=records.filter(x=>x.id!==del);save();render()}}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()});
+function openEdit(id){let r=records.find(x=>x.id===id);if(!r)return;editingId=id;let d=new Date(r.in);$('entryDate').value=dateKey(d);$('entryIn').value=fmtTime(d);$('entryOut').value=r.out?fmtTime(new Date(r.out)):'';$('dialogTitle').textContent='Editar fichaje';$('editDialog').showModal()}
+$('addManual').onclick=()=>{editingId=null;$('entryDate').value=dateKey(new Date());$('entryIn').value=fmtTime(new Date());$('entryOut').value='';$('dialogTitle').textContent='Añadir fichaje';$('editDialog').showModal()};
+$('cancelEdit').onclick=()=>$('editDialog').close();
+$('saveEdit').onclick=()=>{let date=$('entryDate').value,ti=$('entryIn').value,to=$('entryOut').value;if(!date||!ti){alert('Indica la fecha y la hora de entrada.');return}let start=parseLocal(date,ti),end=to?parseLocal(date,to):null;if(end&&end<start){alert('La salida no puede ser anterior a la entrada. Para turnos que terminan al día siguiente, usa una fecha de entrada y salida adecuada editando la fecha de salida en una futura mejora.');return}if(editingId){let r=records.find(x=>x.id===editingId);r.in=start.toISOString();r.out=end?end.toISOString():null}else{records.push({id:crypto.randomUUID(),in:start.toISOString(),out:end?end.toISOString():null})}if(records.filter(r=>!r.out).length>1){alert('Solo puede haber un fichaje en curso.');if(editingId){/* keep user changes; fix manually */} }save();$('editDialog').close();render()};
+$('exportCsv').onclick=()=>{let rows=[['Fecha','Entrada','Salida','Duración']];records.slice().sort((a,b)=>new Date(a.in)-new Date(b.in)).forEach(r=>rows.push([dateKey(new Date(r.in)),fmtTime(new Date(r.in)),r.out?fmtTime(new Date(r.out)):'En curso',mins(duration(r))]));download('\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n'),'mi-fichaje.csv','text/csv;charset=utf-8')};
+$('backup').onclick=()=>download(JSON.stringify({app:'Mi Fichaje',version:1,records},null,2),'copia-mi-fichaje.json','application/json');
+$('restore').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text()),arr=Array.isArray(data)?data:data.records;if(!Array.isArray(arr)||!arr.every(r=>r.id&&r.in))throw Error();if(confirm('La copia sustituirá los fichajes actuales. ¿Continuar?')){records=arr;save();render();alert('Copia restaurada.')}}catch{alert('El archivo no parece una copia válida de Mi Fichaje.')}e.target.value=''};
+function download(content,name,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+load();render();setInterval(render,1000);
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
